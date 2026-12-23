@@ -9,6 +9,9 @@ export const INSTAGRAM_HANDLE = '@karyanegeri_'
 export const FACEBOOK_NAME = 'Karya Negeri'
 export const FACEBOOK_URL = 'https://www.facebook.com/search/top?q=Karya%20Negeri'
 export const MAPS_URL = 'https://maps.app.goo.gl/aBxD6YoXPdC47NtY8'
+// Peta tertanam: titik dari listing Google Maps "KARYA NEGERI".
+export const MAPS_EMBED_URL =
+  'https://maps.google.com/maps?q=KARYA+NEGERI&ll=-8.1696694,113.7327789&z=17&hl=id&output=embed'
 export const WORKSHOP_ADDRESS =
   'Perumahan Puri Bunga Nirwana Cluster Bintaro M 24, Karangrejo, Kec. Sumbersari, Kab. Jember, Jawa Timur 68121'
 export const OPENING_HOURS = 'Senin – Sabtu, 08.00 – 18.00 WIB'

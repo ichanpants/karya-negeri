@@ -5,7 +5,7 @@ import OrderForm, { type Order } from './components/OrderForm'
 import { FacebookIcon, InstagramIcon, Logo, SectionTitle, WhatsAppIcon } from './components/ui'
 import {
   CONSULT_MESSAGE, FACEBOOK_NAME, FACEBOOK_URL, INSTAGRAM_HANDLE, INSTAGRAM_URL,
-  MAPS_URL, OPENING_HOURS, WA_ADMINS, WORKSHOP_ADDRESS, waLink,
+  MAPS_EMBED_URL, MAPS_URL, OPENING_HOURS, WA_ADMINS, WORKSHOP_ADDRESS, waLink,
 } from './data/site'
 
 const NAV = [
@@ -13,6 +13,7 @@ const NAV = [
   ['Hasil Kerja', '#katalog'],
   ['Keunggulan', '#keunggulan'],
   ['Cara Order', '#cara-order'],
+  ['Lokasi', '#lokasi'],
 ]
 
 const VALUES = [
@@ -124,6 +125,32 @@ function HowToOrder() {
   )
 }
 
+function Location() {
+  return (
+    <section id="lokasi" className="mx-auto max-w-6xl px-4 pt-16 sm:pt-20">
+      <SectionTitle title="Mampir ke Workshop" subtitle="Lihat contoh bahan dan hasil produksi langsung di tempat kami." />
+      <div className="grid overflow-hidden rounded-3xl border border-gray-200 lg:grid-cols-[1fr_1.6fr]">
+        <div className="flex flex-col justify-center gap-4 p-6 sm:p-8">
+          <p className="flex gap-3">
+            <MapPin className="mt-1 size-5 shrink-0 text-brand" aria-hidden="true" /> {WORKSHOP_ADDRESS}
+          </p>
+          <p className="flex gap-3">
+            <Clock className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden="true" /> {OPENING_HOURS}
+          </p>
+          <a href={MAPS_URL} {...external} className="btn-primary self-start px-6 py-3">Petunjuk Arah</a>
+        </div>
+        <iframe
+          src={MAPS_EMBED_URL}
+          title="Peta lokasi workshop Karya Negeri"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          className="h-80 w-full border-0 lg:h-96"
+        />
+      </div>
+    </section>
+  )
+}
+
 function Cta() {
   return (
     <section className="px-4 py-16">
@@ -209,6 +236,7 @@ export default function App() {
         <Gallery onPick={pick} />
         <Values />
         <HowToOrder />
+        <Location />
         <Cta />
       </main>
       <Footer />

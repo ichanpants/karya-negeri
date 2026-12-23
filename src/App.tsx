@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { BadgeCheck, Clock, Layers, MapPin, Menu, PenTool, Phone, Shirt, X } from 'lucide-react'
-import Catalog from './components/Catalog'
+import { BadgeCheck, Clock, Layers, MapPin, Menu, PenTool, Phone, X } from 'lucide-react'
+import Gallery from './components/Gallery'
+import OrderForm, { type Order } from './components/OrderForm'
 import { FacebookIcon, InstagramIcon, Logo, SectionTitle, WhatsAppIcon } from './components/ui'
-import { PRODUCTS } from './data/products'
 import {
   CONSULT_MESSAGE, FACEBOOK_NAME, FACEBOOK_URL, INSTAGRAM_HANDLE, INSTAGRAM_URL,
   MAPS_URL, OPENING_HOURS, WA_ADMINS, WORKSHOP_ADDRESS, waLink,
@@ -10,7 +10,7 @@ import {
 
 const NAV = [
   ['Beranda', '#beranda'],
-  ['Katalog', '#katalog'],
+  ['Hasil Kerja', '#katalog'],
   ['Keunggulan', '#keunggulan'],
   ['Cara Order', '#cara-order'],
 ]
@@ -64,39 +64,23 @@ function Navbar() {
   )
 }
 
-function Hero() {
+function Hero({ order, onChange }: { order: Order; onChange: (o: Order) => void }) {
   return (
     <section id="beranda" className="bg-gradient-to-br from-brand/15 via-white to-ink-light">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:py-24 lg:grid-cols-[1.3fr_1fr]">
+      <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 sm:py-16 lg:grid-cols-[1.15fr_1fr]">
         <div>
           <p className="mb-4 inline-block rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-forest shadow-sm">
-            Percetakan • Konveksi • Pengadaan Barang
+            Percetakan • Konveksi • Pengadaan di Jember
           </p>
           <h1 className="font-heading text-3xl leading-tight font-extrabold text-balance sm:text-5xl">
-            Solusi Konveksi, Percetakan, & Pengadaan Custom Terpercaya di <span className="text-forest">Jember</span>
+            Acaramu sudah ada tanggalnya? <span className="text-forest">Pesan seragam & souvenirnya sekarang.</span>
           </h1>
-          <p className="mt-5 max-w-xl text-pretty text-gray-600 sm:text-lg">
-            Dari seragam instansi, kaos event, hingga paket seminar kit dan souvenir. Produk berkualitas, pengerjaan cepat, dan siap kirim untuk kebutuhan satuan maupun partai besar.
+          <p className="mt-4 max-w-xl text-pretty text-gray-600 sm:text-lg">
+            Konveksi dan percetakan custom di Jember: seragam instansi, kaos event, seminar kit, sampai souvenir. Satuan maupun partai besar.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href="#katalog" className="btn-primary px-6 py-3">Lihat Katalog Produk</a>
-            <a href={waLink(CONSULT_MESSAGE)} {...external} className="btn-outline px-6 py-3">
-              <WhatsAppIcon className="size-5" /> Konsultasi via WhatsApp
-            </a>
-          </div>
+          <a href="#katalog" className="mt-5 inline-block font-semibold text-forest underline">Lihat hasil kerja kami</a>
         </div>
-        <ul className="hidden grid-cols-2 gap-3 lg:grid" aria-hidden="true">
-          {PRODUCTS.filter((p) => ['polo-bordir', 'jersey-fullprint', 'seminar-kit', 'mug'].includes(p.id)).map((p) => (
-            <li key={p.id} className="relative aspect-square overflow-hidden rounded-2xl bg-forest text-white shadow-lg even:translate-y-6">
-              {p.image ? (
-                <img src={import.meta.env.BASE_URL + p.image} alt="" className="size-full object-cover" />
-              ) : (
-                <Shirt className="absolute top-1/2 left-1/2 size-16 -translate-x-1/2 -translate-y-2/3 text-white/50" strokeWidth={1.25} />
-              )}
-              <span className="absolute inset-x-0 bottom-0 bg-black/40 p-3 font-heading text-sm font-bold">{p.name}</span>
-            </li>
-          ))}
-        </ul>
+        <OrderForm order={order} onChange={onChange} />
       </div>
     </section>
   )
@@ -209,13 +193,21 @@ function Footer() {
 }
 
 export default function App() {
+  const [order, setOrder] = useState<Order>({ productId: 'kaos-24s', qty: '', date: '' })
+
+  const pick = (productId: string) => {
+    setOrder((o) => ({ ...o, productId }))
+    document.getElementById('hitung')?.scrollIntoView()
+    document.getElementById('jumlah')?.focus({ preventScroll: true })
+  }
+
   return (
     <>
       <Navbar />
       <main>
-        <Hero />
+        <Hero order={order} onChange={setOrder} />
+        <Gallery onPick={pick} />
         <Values />
-        <Catalog />
         <HowToOrder />
         <Cta />
       </main>
